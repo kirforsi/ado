@@ -14,11 +14,11 @@ CONFIG = Path('config/.github')
 VERSION = os.environ.get('APP_VERSION_NAME', '13.3.1')
 VERSION_CODE = os.environ.get('APP_VERSION_CODE', '7310')
 APP_NAME = os.environ.get('APP_DISPLAY_NAME', 'DropGram')
-HOST = os.environ.get('SERVER_HOST', '10.172.61.102')
+HOST = os.environ.get('SERVER_HOST', '177.3.208.223')
 PORT = os.environ.get('SERVER_PORT', '2398')
 DC_ID = os.environ.get('DC_ID', '2')
-DOMAIN = os.environ.get('LINK_DOMAIN', 'dropgrams.com')
-FINGERPRINT = os.environ.get('SERVER_RSA_FINGERPRINT', '0x9dbe5a4c45febeff')
+DOMAIN = os.environ.get('LINK_DOMAIN', 't.me')
+FINGERPRINT = os.environ.get('SERVER_RSA_FINGERPRINT', '0x7c28094efda11350')
 KEY_FILE = CONFIG / 'config' / 'server-rsa.pub'
 
 
