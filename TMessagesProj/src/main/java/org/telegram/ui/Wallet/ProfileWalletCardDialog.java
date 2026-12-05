@@ -280,7 +280,7 @@ public class ProfileWalletCardDialog extends Dialog implements NotificationCente
         sendPill.setOnClickListener(v -> {
             if (dismissing) return;
             if (starsMode) {
-                // Flashgram: Stars transfers are disabled.
+                // DropGram: Stars transfers are disabled.
                 dismiss();
                 return;
             }
@@ -460,7 +460,7 @@ public class ProfileWalletCardDialog extends Dialog implements NotificationCente
         super.show();
         ViewCompat.requestApplyInsets(root);
         if (starsMode) {
-            // Flashgram: the cached balance may still be 0 here. Force a fresh
+            // DropGram: the cached balance may still be 0 here. Force a fresh
             // read and refresh the card as soon as the balance arrives.
             StarsController.getInstance(fragment.getCurrentAccount()).getBalance(false, () -> {
                 if (!closed) AndroidUtilities.runOnUIThread(this::refreshStarsBalance);

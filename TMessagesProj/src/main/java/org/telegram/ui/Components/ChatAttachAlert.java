@@ -1135,7 +1135,7 @@ public class ChatAttachAlert extends BottomSheet implements NotificationCenter.N
 
     public final int currentAccount = UserConfig.selectedAccount;
 
-    // Flashgram: sending files/documents is disabled in this build. Photos, videos
+    // DropGram: sending files/documents is disabled in this build. Photos, videos
     // and audio remain available; only the document picker is blocked.
     private static final boolean DOCUMENTS_DISABLED = true;
     private boolean documentsEnabled = !DOCUMENTS_DISABLED;

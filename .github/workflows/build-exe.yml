@@ -1,4 +1,4 @@
-name: Build Flashgram EXE
+name: Build DropGram EXE
 
 on:
   workflow_dispatch:
@@ -10,7 +10,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: flashgram-exe
+  group: dropgram-exe
   cancel-in-progress: false
 
 jobs:
@@ -40,15 +40,15 @@ jobs:
       - name: Upload workflow artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Flashgram-EXE
-          path: desktop/dist/Flashgram-Setup-*.exe
+          name: DropGram-EXE
+          path: desktop/dist/DropGram-Setup-*.exe
           if-no-files-found: error
 
       - name: Publish GitHub Release
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          files: desktop/dist/Flashgram-Setup-*.exe
+          files: desktop/dist/DropGram-Setup-*.exe
           generate_release_notes: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

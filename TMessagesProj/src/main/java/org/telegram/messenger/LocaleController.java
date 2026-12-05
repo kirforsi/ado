@@ -742,7 +742,7 @@ public class LocaleController {
                 }
             }
 
-            // Flashgram ships Russian by default; the device language and the
+            // DropGram ships Russian by default; the device language and the
             // in-app picker can still switch it afterwards.
             currentInfo = getLanguageFromDict("ru");
             override = true; // Russian is mandatory by default; ignore device locale.

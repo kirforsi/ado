@@ -1,8 +1,8 @@
 {
-  "name": "flashgram-desktop",
+  "name": "dropgram-desktop",
   "version": "1.0.0",
   "private": true,
-  "description": "Flashgram Windows desktop client",
+  "description": "DropGram Windows desktop client",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
@@ -16,9 +16,9 @@
     "electron-builder": "^25.0.0"
   },
   "build": {
-    "appId": "ru.flashgram.desktop",
-    "productName": "Flashgram",
-    "artifactName": "Flashgram-Setup-${version}.exe",
+    "appId": "ru.dropgram.desktop",
+    "productName": "DropGram",
+    "artifactName": "DropGram-Setup-${version}.exe",
     "files": [
       "main.js",
       "preload.js",

@@ -46,7 +46,7 @@ async function saveSession() {
 }
 
 function sessionPath() {
-  return path.join(app.getPath('userData'), 'flashgram.session');
+  return path.join(app.getPath('userData'), 'dropgram.session');
 }
 
 async function ensureClient() {
@@ -80,7 +80,7 @@ async function startClient() {
     const tg = await ensureClient();
     await tg.start({
       phoneNumber: async () => normalizePhone(await ask('phone', 'Enter your phone number with country code')),
-      phoneCode: async () => String(await ask('code', 'Enter the code from the Flashgram bot')).trim(),
+      phoneCode: async () => String(await ask('code', 'Enter the code from the DropGram bot')).trim(),
       password: async () => String(await ask('password', 'Enter your 2FA password')).trim(),
       onError: (err) => send('auth-error', err && err.message ? err.message : String(err))
     });
@@ -88,7 +88,7 @@ async function startClient() {
     const me = await tg.getMe();
     send('auth-ready', {
       id: String(me.id),
-      name: [me.firstName, me.lastName].filter(Boolean).join(' ') || me.username || 'Flashgram user',
+      name: [me.firstName, me.lastName].filter(Boolean).join(' ') || me.username || 'DropGram user',
       username: me.username || ''
     });
     client.addEventHandler((event) => {
@@ -232,7 +232,7 @@ function createWindow() {
     height: 780,
     minWidth: 860,
     minHeight: 560,
-    title: 'Flashgram',
+    title: 'DropGram',
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
       contextIsolation: true,

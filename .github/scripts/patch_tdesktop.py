@@ -89,18 +89,18 @@ dc_options.write_bytes(text.encode("utf-8"))
 version = root / "Telegram/SourceFiles/core/version.h"
 text = version.read_text(encoding="utf-8")
 text = text.replace('constexpr auto AppNameOld = "Telegram Win (Unofficial)"_cs;',
-                    'constexpr auto AppNameOld = "Flashgram Win (Unofficial)"_cs;')
+                    'constexpr auto AppNameOld = "DropGram Win (Unofficial)"_cs;')
 text = text.replace('constexpr auto AppName = "Telegram Desktop"_cs;',
-                    'constexpr auto AppName = "Flashgram"_cs;')
+                    'constexpr auto AppName = "DropGram"_cs;')
 text = text.replace('constexpr auto AppFile = "Telegram"_cs;',
-                    'constexpr auto AppFile = "Flashgram"_cs;')
+                    'constexpr auto AppFile = "DropGram"_cs;')
 version.write_bytes(text.encode("utf-8"))
 
 rc = root / "Telegram/Resources/winrc/Telegram.rc"
 text = rc.read_text(encoding="utf-8")
-text = text.replace('"CompanyName", "Telegram FZ-LLC"', '"CompanyName", "Flashgram"')
-text = text.replace('"FileDescription", "Telegram Desktop"', '"FileDescription", "Flashgram"')
-text = text.replace('"ProductName", "Telegram Desktop"', '"ProductName", "Flashgram"')
+text = text.replace('"CompanyName", "Telegram FZ-LLC"', '"CompanyName", "DropGram"')
+text = text.replace('"FileDescription", "Telegram Desktop"', '"FileDescription", "DropGram"')
+text = text.replace('"ProductName", "Telegram Desktop"', '"ProductName", "DropGram"')
 rc.write_bytes(text.encode("utf-8"))
 
-print("patched tdesktop: DC=2 %s:%d, RSA fingerprint key installed, branding=Flashgram" % (ip, port))
+print("patched tdesktop: DC=2 %s:%d, RSA fingerprint key installed, branding=DropGram" % (ip, port))

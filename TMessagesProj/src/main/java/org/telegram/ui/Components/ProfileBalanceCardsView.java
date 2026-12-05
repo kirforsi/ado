@@ -25,7 +25,7 @@ import org.telegram.ui.Components.blur3.BlurredBackgroundDrawableViewFactory;
 /**
  * Profile-header Gram balance card.
  *
- * Flashgram: the Stars card and Stars transfers were removed by request, so
+ * DropGram: the Stars card and Stars transfers were removed by request, so
  * only the Gram pill is drawn now. The old two-argument setBalances() signature
  * is kept so ProfileActivity can keep calling it with the full wallet state.
  */

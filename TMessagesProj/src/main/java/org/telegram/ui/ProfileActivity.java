@@ -3818,7 +3818,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         };
         sharedMediaLayout.setLayoutParams(new RecyclerView.LayoutParams(RecyclerView.LayoutParams.MATCH_PARENT, RecyclerView.LayoutParams.MATCH_PARENT));
 //        sharedMediaLayout.setBackgroundColor(getThemedColor(Theme.key_windowBackgroundWhite));
-        // Flashgram: the Gram/Stars pill row is available on every profile.
+        // DropGram: the Gram/Stars pill row is available on every profile.
         if (true) {
             musicView = new ProfileMusicView(context, resourcesProvider);
             balanceView = new ProfileBalanceCardsView(context, resourcesProvider, currentAccount);

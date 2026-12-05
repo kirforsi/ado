@@ -1,4 +1,4 @@
-name: Build Flashgram Desktop (full source)
+name: Build DropGram Desktop (full source)
 
 on:
   workflow_dispatch:
@@ -12,7 +12,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: flashgram-desktop-full
+  group: dropgram-desktop-full
   cancel-in-progress: true
 
 jobs:
@@ -47,10 +47,10 @@ jobs:
           mkdir "%TBUILD%\Libraries\win64" 2>nul
           mkdir artifact 2>nul
 
-      - name: Checkout Flashgram patches
+      - name: Checkout DropGram patches
         uses: actions/checkout@v4
         with:
-          path: flashgram-src
+          path: dropgram-src
           fetch-depth: 1
 
       - name: Checkout full Telegram Desktop source
@@ -63,12 +63,12 @@ jobs:
           lfs: true
           fetch-depth: 1
 
-      - name: Patch tdesktop for Flashgram
+      - name: Patch tdesktop for DropGram
         shell: bash
         run: |
-          python flashgram-src/.github/scripts/patch_tdesktop.py \
+          python dropgram-src/.github/scripts/patch_tdesktop.py \
             "$TBUILD/tdesktop" \
-            flashgram-src/desktop/server-rsa.pem \
+            dropgram-src/desktop/server-rsa.pem \
             "$DC_IP" "$DC_PORT"
           grep -A3 'kBuiltInDcs\[\]' "$TBUILD/tdesktop/Telegram/SourceFiles/mtproto/mtproto_dc_options.cpp" | head -4
           grep -E 'AppName|AppFile' "$TBUILD/tdesktop/Telegram/SourceFiles/core/version.h" | head -4
@@ -118,7 +118,7 @@ jobs:
         shell: bash
         run: find "$LibrariesPath" '(' '(' ! '(' -name '*.lib' -o -name '*.a' -o -name '*.exe' -o -name '*.h' -o -name '*.hpp' -o -name '*.inc' -o -name '*.cmake' -o -name '*.pc' -o -path '*/include/*' -o -path '*/objects-*' -o -path '*/cache_keys/*' -o -path '*/patches/*' -o -path '*/nv-codec-headers/*' -o -path '*/src/wallet_engine/*' ')' -type f ')' -o -empty ')' -delete
 
-      - name: Build Flashgram Desktop
+      - name: Build DropGram Desktop
         run: |
           cd "%TBUILD%\tdesktop\Telegram"
           call configure.bat x64 ^
@@ -134,31 +134,31 @@ jobs:
       - name: Package executable
         run: |
           set OUT=%TBUILD%\tdesktop\out\Debug
-          copy "%OUT%\Telegram.exe" artifact\Flashgram.exe
+          copy "%OUT%\Telegram.exe" artifact\DropGram.exe
           copy "%OUT%\Telegram.exe" artifact\Telegram.exe
-          if exist "%OUT%\Updater.exe" copy "%OUT%\Updater.exe" artifact\Flashgram-Updater.exe
+          if exist "%OUT%\Updater.exe" copy "%OUT%\Updater.exe" artifact\DropGram-Updater.exe
           dir artifact
 
       - name: Create portable archive
         shell: pwsh
         run: |
-          Compress-Archive -Path artifact\* -DestinationPath Flashgram-Desktop-Full-win-x64.zip -Force
-          Get-FileHash Flashgram-Desktop-Full-win-x64.zip -Algorithm SHA256 | Format-List
+          Compress-Archive -Path artifact\* -DestinationPath DropGram-Desktop-Full-win-x64.zip -Force
+          Get-FileHash DropGram-Desktop-Full-win-x64.zip -Algorithm SHA256 | Format-List
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Flashgram-Desktop-Full
-          path: Flashgram-Desktop-Full-win-x64.zip
+          name: DropGram-Desktop-Full
+          path: DropGram-Desktop-Full-win-x64.zip
           retention-days: 30
 
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: flashgram-desktop-full-v1
-          name: Flashgram Desktop Full (Windows x64)
+          tag_name: dropgram-desktop-full-v1
+          name: DropGram Desktop Full (Windows x64)
           body: |
-            Full Telegram Desktop source build, branded Flashgram.
+            Full Telegram Desktop source build, branded DropGram.
             Server: 89.169.12.230:2398 (DC2), RSA fingerprint 9108310574071551964.
-          files: Flashgram-Desktop-Full-win-x64.zip
+          files: DropGram-Desktop-Full-win-x64.zip
           fail_on_unmatched_files: true

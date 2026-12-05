@@ -773,14 +773,14 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
         }
 
         /**
-         * Flashgram: never let a tap on a gift card end in silence. If the rich
+         * DropGram: never let a tap on a gift card end in silence. If the rich
          * sheet fails to build, show the gift details (and the reason) in a plain
          * native dialog so the user can always see what the gift is.
          */
         private void showGiftOpenFailure(Throwable e, TL_stars.SavedStarGift gift) {
             FileLog.e(e);
             try {
-                android.util.Log.e("FlashgramGift", "failed to open gift sheet", e);
+                android.util.Log.e("DropGramGift", "failed to open gift sheet", e);
             } catch (Throwable ignored) {
             }
             try {

@@ -283,7 +283,7 @@ public class ProfileGiftsView extends View implements NotificationCenter.Notific
     public int maxCount;
 
     public void update() {
-        // Pinned collectible bubbles are a core Flashgram profile feature.
+        // Pinned collectible bubbles are a core DropGram profile feature.
         // Don't let a stale appConfig preference suppress them; the loop below
         // still limits rendering strictly to pinned unique gifts.
 
@@ -306,17 +306,17 @@ public class ProfileGiftsView extends View implements NotificationCenter.Notific
         }
         list = StarsController.getInstance(currentAccount).getProfileGiftsList(dialogId);
         try {
-            android.util.Log.e("FlashgramBubbles", "update dialog=" + dialogId + " enable=" + MessagesController.getInstance(currentAccount).enableGiftsInProfile + " list=" + (list != null ? list.gifts.size() : -1));
+            android.util.Log.e("DropGramBubbles", "update dialog=" + dialogId + " enable=" + MessagesController.getInstance(currentAccount).enableGiftsInProfile + " list=" + (list != null ? list.gifts.size() : -1));
         } catch (Throwable ignored) {}
         if (list != null) {
             for (int i = 0; i < list.gifts.size(); i++) {
                 final TL_stars.SavedStarGift savedGift = list.gifts.get(i);
                 if (i < 5) {
                     try {
-                        android.util.Log.e("FlashgramBubbles", "gift[" + i + "] pinned=" + savedGift.pinned_to_top + " unsaved=" + savedGift.unsaved + " unique=" + (savedGift.gift instanceof TL_stars.TL_starGiftUnique) + " cls=" + (savedGift.gift == null ? "null" : savedGift.gift.getClass().getSimpleName()));
+                        android.util.Log.e("DropGramBubbles", "gift[" + i + "] pinned=" + savedGift.pinned_to_top + " unsaved=" + savedGift.unsaved + " unique=" + (savedGift.gift instanceof TL_stars.TL_starGiftUnique) + " cls=" + (savedGift.gift == null ? "null" : savedGift.gift.getClass().getSimpleName()));
                     } catch (Throwable ignored) {}
                 }
-                // Flashgram: show bubbles for every collectible NFT on the
+                // DropGram: show bubbles for every collectible NFT on the
                 // profile, not only the ones the owner explicitly pinned.
                 if (!savedGift.unsaved && savedGift.gift instanceof TL_stars.TL_starGiftUnique) {
                     try {
@@ -414,7 +414,7 @@ public class ProfileGiftsView extends View implements NotificationCenter.Notific
 
     @Override
     protected void dispatchDraw(@NonNull Canvas canvas) {
-        // Flashgram: pinned NFT bubbles are a core feature. Draw them whenever
+        // DropGram: pinned NFT bubbles are a core feature. Draw them whenever
         // there are gifts; the old collapseProgress<=0 / expandProgress>=1 gates
         // silently suppressed them in the normal (non-collapsing) profile state.
         if (gifts.isEmpty() || getWidth() == 0 || getHeight() == 0) {
@@ -429,7 +429,7 @@ public class ProfileGiftsView extends View implements NotificationCenter.Notific
             final String state = "draw count=" + gifts.size() + " expand=" + expandProgress + " collapse=" + collapseProgress + " real=" + realW + "x" + realH + " expandY=" + expandY + " maxY=" + maxExpandY;
             if (!state.equals(lastBubbleDrawLog)) {
                 lastBubbleDrawLog = state;
-                android.util.Log.e("FlashgramBubbles", state);
+                android.util.Log.e("DropGramBubbles", state);
             }
         } catch (Throwable ignored) {}
 

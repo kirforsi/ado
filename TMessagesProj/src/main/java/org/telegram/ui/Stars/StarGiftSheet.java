@@ -5027,7 +5027,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
             return setImpl(savedStarGift, list);
         } catch (Throwable e) {
             try {
-                android.util.Log.e("FlashgramGift", "StarGiftSheet.set(SavedStarGift) failed, using fallback", e);
+                android.util.Log.e("DropGramGift", "StarGiftSheet.set(SavedStarGift) failed, using fallback", e);
             } catch (Throwable ignored) {
             }
             try {
@@ -5359,7 +5359,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
             return setImpl(messageObject, list);
         } catch (Throwable e) {
             try {
-                android.util.Log.e("FlashgramGift", "StarGiftSheet.set(MessageObject) failed, using fallback", e);
+                android.util.Log.e("DropGramGift", "StarGiftSheet.set(MessageObject) failed, using fallback", e);
             } catch (Throwable ignored) {
             }
             try {
@@ -6216,7 +6216,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         super.dismiss();
     }
 
-    // Flashgram: safe entry point. Any failure while building or presenting a
+    // DropGram: safe entry point. Any failure while building or presenting a
     // gift sheet must never take down the app -- show a toast instead.
     @Override
     public void show() {
@@ -6255,7 +6255,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
     }
 
     /**
-     * Flashgram: shows the real reason a gift sheet failed, with the full stack
+     * DropGram: shows the real reason a gift sheet failed, with the full stack
      * trace and a copy button, so it can be reported without adb/logcat.
      */
     public static void showGiftOpenError(Context context, Throwable e, TL_stars.StarGift gift) {
@@ -8130,7 +8130,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         final TL_stars.TL_starGiftUnique gift = getUniqueGift();
         if (button.isLoading() || gift == null) return;
 
-        // Flashgram: bought NFTs always land in Saved Messages, not in the seller's chat.
+        // DropGram: bought NFTs always land in Saved Messages, not in the seller's chat.
         final long to = UserConfig.getInstance(currentAccount).getClientUserId();
         final AmountUtils.Currency currency = gift.resale_ton_only ?
             AmountUtils.Currency.TON : AmountUtils.Currency.STARS;

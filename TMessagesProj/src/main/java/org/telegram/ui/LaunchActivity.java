@@ -271,7 +271,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
     // only our own call notifications know it, so other apps can't answer calls via the exported activity
     public final static String VOIP_ANSWER_TOKEN = UUID.randomUUID().toString();
     public final static String EXTRA_FORCE_REQUEST = "force_request";
-    public final static Pattern PREFIX_T_ME_PATTERN = Pattern.compile("^(?:http(?:s|)://|)([A-z0-9-]+?)\\.(?:t\\.me|flashgram\\.net)");
+    public final static Pattern PREFIX_T_ME_PATTERN = Pattern.compile("^(?:http(?:s|)://|)([A-z0-9-]+?)\\.(?:t\\.me|dropgram\\.net)");
 
     public static boolean isActive;
     private static int activeInstanceCount;
@@ -1552,7 +1552,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
     @SuppressLint("Range")
     private boolean handleIntent(Intent intent, boolean isNew, boolean restore, boolean fromPassword, Browser.Progress progress, boolean rebuildFragments, boolean openedTelegram) {
         // Normalize the public telesrv:// scheme to Telegram's internal tg:// flow.
-        if (intent != null && intent.getData() != null && "flashgram".equalsIgnoreCase(intent.getData().getScheme())) {
+        if (intent != null && intent.getData() != null && "dropgram".equalsIgnoreCase(intent.getData().getScheme())) {
             intent.setData(intent.getData().buildUpon().scheme("tg").build());
         }
         if (GiftInfoBottomSheet.handleIntent(intent, progress)) {
@@ -1800,7 +1800,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
                     if (error) {
                         Toast.makeText(this, LocaleController.getString(R.string.UnsupportedContent), Toast.LENGTH_SHORT).show();
                     }
-                } else if ("org.flashgram.netssenger.CREATE_STICKER_PACK".equals(intent.getAction())) {
+                } else if ("org.dropgrams.comssenger.CREATE_STICKER_PACK".equals(intent.getAction())) {
                     try {
                         importingStickers = intent.getParcelableArrayListExtra(Intent.EXTRA_STREAM);
                         importingStickersEmoji = intent.getStringArrayListExtra("STICKER_EMOJIS");
@@ -2022,7 +2022,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
                                     boolean isPrefix = prefixMatcher.find();
                                     if (Browser.isTelegramLinkDomain(host) || isPrefix) {
                                         if (isPrefix) {
-                                            data = Uri.parse("https://flashgram.net/" + prefixMatcher.group(1) + (TextUtils.isEmpty(data.getPath()) ? "" : data.getPath()) + (TextUtils.isEmpty(data.getQuery()) ? "" : "?" + data.getQuery()));
+                                            data = Uri.parse("https://dropgrams.com/" + prefixMatcher.group(1) + (TextUtils.isEmpty(data.getPath()) ? "" : data.getPath()) + (TextUtils.isEmpty(data.getQuery()) ? "" : "?" + data.getQuery()));
                                         }
                                         String path = data.getPath();
                                         if (path != null && path.length() > 1) {
@@ -2340,7 +2340,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
                                             fragment.presentFragment(new PremiumPreviewFragment(uri.getQueryParameter("ref")));
                                         }});
                                     } else if (url.startsWith("tg:resolve") || url.startsWith("tg://resolve")) {
-                                        url = url.replace("tg:resolve", "tg://flashgram.net").replace("tg://resolve", "tg://flashgram.net");
+                                        url = url.replace("tg:resolve", "tg://dropgrams.com").replace("tg://resolve", "tg://dropgrams.com");
                                         data = Uri.parse(url);
                                         username = data.getQueryParameter("domain");
                                         if (username == null) {
@@ -2447,7 +2447,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
                                         contactToken = data.getQueryParameter("token");
                                         noPaidMessagesToken = data.getQueryParameter("free");
                                     } else if (url.startsWith("tg:privatepost") || url.startsWith("tg://privatepost")) {
-                                        url = url.replace("tg:privatepost", "tg://flashgram.net").replace("tg://privatepost", "tg://flashgram.net");
+                                        url = url.replace("tg:privatepost", "tg://dropgrams.com").replace("tg://privatepost", "tg://dropgrams.com");
                                         data = Uri.parse(url);
                                         messageId = Utilities.parseInt(data.getQueryParameter("post"));
                                         channelId = Utilities.parseLong(data.getQueryParameter("channel"));
@@ -2470,7 +2470,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
                                             commentId = null;
                                         }
                                     } else if (url.startsWith("tg:bg") || url.startsWith("tg://bg")) {
-                                        url = url.replace("tg:bg", "tg://flashgram.net").replace("tg://bg", "tg://flashgram.net");
+                                        url = url.replace("tg:bg", "tg://dropgrams.com").replace("tg://bg", "tg://dropgrams.com");
                                         data = Uri.parse(url);
                                         wallPaper = new TLRPC.TL_wallPaper();
                                         wallPaper.settings = new TLRPC.TL_wallPaperSettings();
@@ -2554,19 +2554,19 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
                                             }
                                         }
                                     } else if (url.startsWith("tg:join") || url.startsWith("tg://join")) {
-                                        url = url.replace("tg:join", "tg://flashgram.net").replace("tg://join", "tg://flashgram.net");
+                                        url = url.replace("tg:join", "tg://dropgrams.com").replace("tg://join", "tg://dropgrams.com");
                                         data = Uri.parse(url);
                                         group = data.getQueryParameter("invite");
                                     } else if (url.startsWith("tg:addstickers") || url.startsWith("tg://addstickers")) {
-                                        url = url.replace("tg:addstickers", "tg://flashgram.net").replace("tg://addstickers", "tg://flashgram.net");
+                                        url = url.replace("tg:addstickers", "tg://dropgrams.com").replace("tg://addstickers", "tg://dropgrams.com");
                                         data = Uri.parse(url);
                                         sticker = data.getQueryParameter("set");
                                     } else if (url.startsWith("tg:addemoji") || url.startsWith("tg://addemoji")) {
-                                        url = url.replace("tg:addemoji", "tg://flashgram.net").replace("tg://addemoji", "tg://flashgram.net");
+                                        url = url.replace("tg:addemoji", "tg://dropgrams.com").replace("tg://addemoji", "tg://dropgrams.com");
                                         data = Uri.parse(url);
                                         emoji = data.getQueryParameter("set");
                                     } else if (url.startsWith("tg:msg") || url.startsWith("tg://msg") || url.startsWith("tg://share") || url.startsWith("tg:share")) {
-                                        url = url.replace("tg:msg", "tg://flashgram.net").replace("tg://msg", "tg://flashgram.net").replace("tg://share", "tg://flashgram.net").replace("tg:share", "tg://flashgram.net");
+                                        url = url.replace("tg:msg", "tg://dropgrams.com").replace("tg://msg", "tg://dropgrams.com").replace("tg://share", "tg://dropgrams.com").replace("tg:share", "tg://dropgrams.com");
                                         data = Uri.parse(url);
                                         message = data.getQueryParameter("url");
                                         if (message == null) {
@@ -2586,13 +2586,13 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
                                             message = message.substring(0, message.length() - 1);
                                         }
                                     } else if (url.startsWith("tg:confirmphone") || url.startsWith("tg://confirmphone")) {
-                                        url = url.replace("tg:confirmphone", "tg://flashgram.net").replace("tg://confirmphone", "tg://flashgram.net");
+                                        url = url.replace("tg:confirmphone", "tg://dropgrams.com").replace("tg://confirmphone", "tg://dropgrams.com");
                                         data = Uri.parse(url);
 
                                         phone = data.getQueryParameter("phone");
                                         phoneHash = data.getQueryParameter("hash");
                                     } else if (url.startsWith("tg:login") || url.startsWith("tg://login")) {
-                                        url = url.replace("tg:login", "tg://flashgram.net").replace("tg://login", "tg://flashgram.net");
+                                        url = url.replace("tg:login", "tg://dropgrams.com").replace("tg://login", "tg://dropgrams.com");
                                         data = Uri.parse(url);
                                         login = data.getQueryParameter("token");
                                         int intCode = Utilities.parseInt(data.getQueryParameter("code"));
@@ -2600,7 +2600,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
                                             code = "" + intCode;
                                         }
                                     } else if (url.startsWith("tg:openmessage") || url.startsWith("tg://openmessage")) {
-                                        url = url.replace("tg:openmessage", "tg://flashgram.net").replace("tg://openmessage", "tg://flashgram.net");
+                                        url = url.replace("tg:openmessage", "tg://dropgrams.com").replace("tg://openmessage", "tg://dropgrams.com");
                                         data = Uri.parse(url);
 
                                         String userID = data.getQueryParameter("user_id");
@@ -2635,7 +2635,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
                                             } catch (NumberFormatException ignore) {}
                                         }
                                     } else if (url.startsWith("tg:passport") || url.startsWith("tg://passport") || url.startsWith("tg:secureid")) {
-                                        url = url.replace("tg:passport", "tg://flashgram.net").replace("tg://passport", "tg://flashgram.net").replace("tg:secureid", "tg://flashgram.net");
+                                        url = url.replace("tg:passport", "tg://dropgrams.com").replace("tg://passport", "tg://dropgrams.com").replace("tg:secureid", "tg://dropgrams.com");
                                         data = Uri.parse(url);
                                         auth = new HashMap<>();
                                         String scope = data.getQueryParameter("scope");
@@ -2649,11 +2649,11 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
                                         auth.put("public_key", data.getQueryParameter("public_key"));
                                         auth.put("callback_url", data.getQueryParameter("callback_url"));
                                     } else if (url.startsWith("tg:setlanguage") || url.startsWith("tg://setlanguage")) {
-                                        url = url.replace("tg:setlanguage", "tg://flashgram.net").replace("tg://setlanguage", "tg://flashgram.net");
+                                        url = url.replace("tg:setlanguage", "tg://dropgrams.com").replace("tg://setlanguage", "tg://dropgrams.com");
                                         data = Uri.parse(url);
                                         lang = data.getQueryParameter("lang");
                                     } else if (url.startsWith("tg:addtheme") || url.startsWith("tg://addtheme")) {
-                                        url = url.replace("tg:addtheme", "tg://flashgram.net").replace("tg://addtheme", "tg://flashgram.net");
+                                        url = url.replace("tg:addtheme", "tg://dropgrams.com").replace("tg://addtheme", "tg://dropgrams.com");
                                         data = Uri.parse(url);
                                         theme = data.getQueryParameter("slug");
                                     } else if (url.startsWith("tg:settings") || url.startsWith("tg://settings")) {
@@ -2687,7 +2687,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
                                             open_settings = 1;
                                         }
                                     } else if ((url.startsWith("tg:search") || url.startsWith("tg://search"))) {
-                                        url = url.replace("tg:search", "tg://flashgram.net").replace("tg://search", "tg://flashgram.net");
+                                        url = url.replace("tg:search", "tg://dropgrams.com").replace("tg://search", "tg://dropgrams.com");
                                         data = Uri.parse(url);
                                         searchQuery = data.getQueryParameter("query");
                                         if (searchQuery != null) {
@@ -2740,7 +2740,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
                                     } else if ((url.startsWith("tg:scanqr") || url.startsWith("tg://scanqr"))) {
                                         scanQr = true;
                                     } else if ((url.startsWith("tg:addcontact") || url.startsWith("tg://addcontact"))) {
-                                        url = url.replace("tg:addcontact", "tg://flashgram.net").replace("tg://addcontact", "tg://flashgram.net");
+                                        url = url.replace("tg:addcontact", "tg://dropgrams.com").replace("tg://addcontact", "tg://dropgrams.com");
                                         data = Uri.parse(url);
                                         newContactName = data.getQueryParameter("name");
 
@@ -2751,15 +2751,15 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
                                         }
                                         newContact = true;
                                     } else if (url.startsWith("tg:addlist") || url.startsWith("tg://addlist")) {
-                                        url = url.replace("tg:addlist", "tg://flashgram.net").replace("tg://addlist", "tg://flashgram.net");
+                                        url = url.replace("tg:addlist", "tg://dropgrams.com").replace("tg://addlist", "tg://dropgrams.com");
                                         data = Uri.parse(url);
                                         folderSlug = data.getQueryParameter("slug");
                                     } else if (url.startsWith("tg:message") || url.startsWith("tg://message")) {
-                                        url = url.replace("tg:message", "tg://flashgram.net").replace("tg://message", "tg://flashgram.net");
+                                        url = url.replace("tg:message", "tg://dropgrams.com").replace("tg://message", "tg://dropgrams.com");
                                         data = Uri.parse(url);
                                         chatLinkSlug = data.getQueryParameter("slug");
                                     } else if (url.startsWith("tg:stars_topup") || url.startsWith("tg://stars_topup")) {
-                                        url = url.replace("tg:stars_topup", "tg://flashgram.net").replace("tg://stars_topup", "tg://flashgram.net");
+                                        url = url.replace("tg:stars_topup", "tg://dropgrams.com").replace("tg://stars_topup", "tg://dropgrams.com");
                                         data = Uri.parse(url);
                                         long balance = 0;
                                         try {
@@ -2925,9 +2925,9 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
                                             NotificationCenter.getInstance(intentAccount[0]).postNotificationName(NotificationCenter.closeChats);
                                             push_user_id = userId;
                                             String mimeType = cursor.getString(cursor.getColumnIndex(ContactsContract.Data.MIMETYPE));
-                                            if (TextUtils.equals(mimeType, "vnd.android.cursor.item/vnd.org.flashgram.netssenger.android.call")) {
+                                            if (TextUtils.equals(mimeType, "vnd.android.cursor.item/vnd.org.dropgrams.comssenger.android.call")) {
                                                 audioCallUser = true;
-                                            } else if (TextUtils.equals(mimeType, "vnd.android.cursor.item/vnd.org.flashgram.netssenger.android.call.video")) {
+                                            } else if (TextUtils.equals(mimeType, "vnd.android.cursor.item/vnd.org.dropgrams.comssenger.android.call.video")) {
                                                 videoCallUser = true;
                                             }
                                         }
@@ -2938,7 +2938,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
                             }
                         }
                     }
-                } else if (intent.getAction().equals("org.flashgram.netssenger.OPEN_ACCOUNT")) {
+                } else if (intent.getAction().equals("org.dropgrams.comssenger.OPEN_ACCOUNT")) {
                     open_settings = 1;
                 } else if (intent.getAction().equals("new_dialog")) {
                     open_new_dialog = 1;
@@ -7029,7 +7029,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
                 AndroidUtilities.runOnUIThread(() -> debugSetTheme(mode, style));
             }
         };
-        final IntentFilter filter = new IntentFilter("org.flashgram.netssenger.DEBUG_THEME");
+        final IntentFilter filter = new IntentFilter("org.dropgrams.comssenger.DEBUG_THEME");
         if (Build.VERSION.SDK_INT >= 33) {
             registerReceiver(debugThemeReceiver, filter, Context.RECEIVER_EXPORTED);
         } else {

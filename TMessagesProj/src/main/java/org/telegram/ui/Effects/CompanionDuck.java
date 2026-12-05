@@ -17,7 +17,7 @@ import org.telegram.ui.Components.RLottieDrawable;
 import java.util.Random;
 
 /**
- * Flashgram companion duck (Utyan). Uses the official Telegram Lottie duck set
+ * DropGram companion duck (Utyan). Uses the official Telegram Lottie duck set
  * (res/raw/utyan_*) rendered by RLottieDrawable, with a ported subset of the
  * iOS ChatCompanion behavior: greeting on appear, reactions on messages,
  * happy reaction on taps, sleepy state after a long idle, occasional random
@@ -50,9 +50,9 @@ public final class CompanionDuck extends FrameLayout {
             R.raw.utyanstories
     };
 
-    // On by default: Flashgram ships with the companion duck visible in chats.
+    // On by default: DropGram ships with the companion duck visible in chats.
     // Settings -> "Утюня" toggles it off. The choice survives app restarts.
-    private static final String PREFS = "flashgram_fx";
+    private static final String PREFS = "dropgram_fx";
     private static final String KEY_DUCK = "duck_enabled";
     // This build ships without the companion duck; it is enabled in a separate build.
     private static volatile boolean sEnabled = false;

@@ -990,7 +990,7 @@ public class GramWallet implements GramWalletStreaming.IGramWalletStreamingSubsc
             log("setting up wallet storage of " + address);
             storage = new GramWalletStorage(ApplicationLoader.applicationContext, currentAccount, address);
             log("storage public keys = " + storage.getPublicKeys().length);
-            // Flashgram: if an old wallet key was created with biometric
+            // DropGram: if an old wallet key was created with biometric
             // protection, re-save it unlocked so Gram sends never prompt for
             // "secret words". This needs the one-time OS auth that the user
             // already performs when opening the wallet; afterwards sends are silent.
@@ -1253,7 +1253,7 @@ public class GramWallet implements GramWalletStreaming.IGramWalletStreamingSubsc
             }
 
             log("sending disableBackup to server");
-            // Flashgram: no password prompt.
+            // DropGram: no password prompt.
             final TL_wallet.disableBackup req = new TL_wallet.disableBackup();
             ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error2) -> {
                 if (error2 != null) {
@@ -1803,7 +1803,7 @@ public class GramWallet implements GramWalletStreaming.IGramWalletStreamingSubsc
                     }
                 });
             };
-            // Flashgram: send Gram directly, without an extra passcode/confirmation sheet.
+            // DropGram: send Gram directly, without an extra passcode/confirmation sheet.
             if (false && needsPasscode() && !needsFingerprint()) {
                 log("send " + address + ": asking passcode");
                 final BaseFragment lastFragment = LaunchActivity.getSafeLastFragment();
@@ -1941,7 +1941,7 @@ public class GramWallet implements GramWalletStreaming.IGramWalletStreamingSubsc
                 received.run(null, "NO_LOCAL_BACKUP");
                 return;
             }
-            // Flashgram: export the phrase without any password/2-Step prompt.
+            // DropGram: export the phrase without any password/2-Step prompt.
             final TL_wallet.exportSecretPhrase req = new TL_wallet.exportSecretPhrase();
             ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> {
                 if (error != null) {
@@ -2133,7 +2133,7 @@ public class GramWallet implements GramWalletStreaming.IGramWalletStreamingSubsc
     }
 
     public void createNewWallet(Utilities.Callback<String> whenDone) {
-        // Flashgram: no password prompt.
+        // DropGram: no password prompt.
         final TL_wallet.replaceWallet req = new TL_wallet.replaceWallet();
         req.wallet = new TL_wallet.inputWalletNew();
         ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> {
@@ -2170,7 +2170,7 @@ public class GramWallet implements GramWalletStreaming.IGramWalletStreamingSubsc
         }
         final SecretPhrase owned = phrase.copy();
         log("import wallet: requesting proof challenge");
-        // Flashgram: no password prompt on import.
+        // DropGram: no password prompt on import.
         proveChallenge(owned, true, (proof, err2) -> {
             if (proof == null) {
                 whenDone.run(err2 == null ? "NULL_ERROR" : err2);

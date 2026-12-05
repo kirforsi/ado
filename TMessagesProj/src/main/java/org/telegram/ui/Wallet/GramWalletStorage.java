@@ -276,7 +276,7 @@ public class GramWalletStorage {
                 if (next.locked != protect || next.records.isEmpty()) {
                     if (protect && !deviceHasFingerprint(context)) throw new StorageException("AUTH_UNAVAILABLE");
                     if (!next.records.isEmpty()) {
-                        // Flashgram: no confirmation prompt when changing key protection.
+                        // DropGram: no confirmation prompt when changing key protection.
                         for (String key : next.records.keySet()) plain.put(key, decryptAuthenticated(next, key, epoch));
                     }
                     next.locked = protect;
@@ -326,7 +326,7 @@ public class GramWalletStorage {
             try {
                 lastError = null;
                 Wallet empty = new Wallet();
-                // Flashgram: never require biometric/device-credential auth to read
+                // DropGram: never require biometric/device-credential auth to read
                 // the wallet key -- Gram sends must open the transfer screen and
                 // sign immediately, with no "secret words" prompt.
                 empty.locked = false;
@@ -491,7 +491,7 @@ public class GramWalletStorage {
         created.add(alias); // also clean up a partially generated key
         JSONObject record = new JSONObject().put("alias", alias);
         if (Build.VERSION.SDK_INT >= 23) {
-            // Flashgram: never bind the wallet key to OS authentication -- no
+            // DropGram: never bind the wallet key to OS authentication -- no
             // biometric / device-credential prompt when signing a Gram transfer.
             KeyGenParameterSpec.Builder builder = new KeyGenParameterSpec.Builder(alias, KeyProperties.PURPOSE_ENCRYPT | KeyProperties.PURPOSE_DECRYPT)
                     .setKeySize(256).setBlockModes(KeyProperties.BLOCK_MODE_GCM)
@@ -517,7 +517,7 @@ public class GramWalletStorage {
                 record.put("wrappedKey", encode(wrapper.doFinal(raw)));
             } finally { Arrays.fill(raw, (byte) 0); }
         }
-        // Flashgram: no OS authentication prompt when writing the key.
+        // DropGram: no OS authentication prompt when writing the key.
         Cipher cipher = encryptionCipher(wallet, publicKey, record);
         byte[] plain = phrase.copyBytes();
         try {
@@ -535,7 +535,7 @@ public class GramWalletStorage {
     }
 
     private SecretPhrase decryptAuthenticated(Wallet wallet, String key, long epoch) throws Exception {
-        // Flashgram: read the key directly, with no OS authentication prompt.
+        // DropGram: read the key directly, with no OS authentication prompt.
         byte[] plain = decrypt(wallet, key);
         try { return new SecretPhrase(plain); }
         finally { Arrays.fill(plain, (byte) 0); }

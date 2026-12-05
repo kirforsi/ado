@@ -1,6 +1,6 @@
 const { contextBridge, ipcRenderer } = require('electron');
 
-contextBridge.exposeInMainWorld('flashgram', {
+contextBridge.exposeInMainWorld('dropgram', {
   login: () => ipcRenderer.invoke('login'),
   dialogs: () => ipcRenderer.invoke('dialogs'),
   openDialog: (id) => ipcRenderer.invoke('open-dialog', id),

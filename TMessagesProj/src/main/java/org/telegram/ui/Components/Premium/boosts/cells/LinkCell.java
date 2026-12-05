@@ -68,8 +68,8 @@ public class LinkCell extends FrameLayout {
 
     public void setSlug(String slug) {
         this.slug = slug;
-        this.link = "https://flashgram.net/giftcode/" + slug;
-        linkView.setText("flashgram.net/giftcode/" + slug);
+        this.link = "https://dropgrams.com/giftcode/" + slug;
+        linkView.setText("dropgrams.com/giftcode/" + slug);
     }
 
     public void hideSlug(Runnable onHiddenLinkClicked) {
@@ -77,7 +77,7 @@ public class LinkCell extends FrameLayout {
         linkView.setPadding(AndroidUtilities.dp(18), AndroidUtilities.dp(14), AndroidUtilities.dp(14), AndroidUtilities.dp(18));
         TextStyleSpan.TextStyleRun run = new TextStyleSpan.TextStyleRun();
         run.flags |= TextStyleSpan.FLAG_STYLE_SPOILER;
-        SpannableStringBuilder builder = new SpannableStringBuilder("flashgram.net/giftcode/" + slug);
+        SpannableStringBuilder builder = new SpannableStringBuilder("dropgrams.com/giftcode/" + slug);
         if (slug == null) {
             String stub = "1234567891011123654897566536223";
             builder.append(stub);

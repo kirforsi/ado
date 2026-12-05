@@ -206,9 +206,9 @@ public class Browser {
         if (link == null || TextUtils.isEmpty(link)) {
             return null;
         }
-        final String telesrvPrefix = "flashgram.net/";
-        final String telesrvHttpPrefix = "http://flashgram.net/";
-        final String telesrvHttpsPrefix = "https://flashgram.net/";
+        final String telesrvPrefix = "dropgrams.com/";
+        final String telesrvHttpPrefix = "http://dropgrams.com/";
+        final String telesrvHttpsPrefix = "https://dropgrams.com/";
         if (link.startsWith("@")) {
             return link.substring(1);
         }
@@ -221,10 +221,10 @@ public class Browser {
         if (link.startsWith(telesrvHttpsPrefix)) {
             return link.substring(telesrvHttpsPrefix.length());
         }
-        if (link.startsWith("flashgram.net/")) {
+        if (link.startsWith("dropgrams.com/")) {
             return link.substring(5);
         }
-        if (link.startsWith("http://flashgram.net/")) {
+        if (link.startsWith("http://dropgrams.com/")) {
             return link.substring(12);
         }
         Matcher prefixMatcher = LaunchActivity.PREFIX_T_ME_PATTERN.matcher(link);
@@ -237,7 +237,7 @@ public class Browser {
     private static final Pattern DIRECT_TELEGRAM_USERNAME = Pattern.compile("(?i)[a-z0-9_]{4,32}");
     private static final Pattern RESERVED_TELEGRAM_PATH = Pattern.compile("(?i)^(\\$|invoice|addstickers|addemoji|bg|login|joinchat|addstyle|oauth|newbot|auction|stargift_auction|stargift_preview|call|confirmphone|setlanguage|addtheme|search|addcontact|addlist|message|stars_topup|folder|m|s|c|a|story|stories|boost|iv|blog|faq|apps|privacy|terms|getpremium|premium|sendgrams|wallet|resolve|privatepost|proxy|passport|share|game|games|stickers|emoji|gift|gifts|star|stars|business|webapp|start|startapp|channel|group|user|chat|bots|contact|topic|discussion|live|videochat|voicechat|livestream)$");
 
-    // Self-hosted server links such as flashgram.89-169-12-230.nip.io (IP-in-DNS) must be
+    // Self-hosted server links such as dropgram.89-169-12-230.nip.io (IP-in-DNS) must be
     // treated as in-client links so a tap opens the chat/group instead of a browser tab.
     private static final Pattern NIP_IO_IP_HOST = Pattern.compile("^(?:[a-z0-9_-]+\\.)?[0-9]+-[0-9]+-[0-9]+-[0-9]+\\.nip\\.io$");
 
@@ -246,7 +246,7 @@ public class Browser {
             return false;
         }
         host = host.toLowerCase();
-        if ("t.me".equals(host) || "telegram.me".equals(host) || "telegram.dog".equals(host) || "flashgram.net".equals(host)) {
+        if ("t.me".equals(host) || "telegram.me".equals(host) || "telegram.dog".equals(host) || "dropgrams.com".equals(host)) {
             return true;
         }
         if (NIP_IO_IP_HOST.matcher(host).matches()) {
@@ -269,7 +269,7 @@ public class Browser {
             || host.endsWith(".t.me")
             || host.endsWith(".telegram.me")
             || host.endsWith(".telegram.dog")
-            || host.endsWith(".flashgram.net")
+            || host.endsWith(".dropgrams.com")
             || NIP_IO_IP_HOST.matcher(host).matches();
     }
 
@@ -494,7 +494,7 @@ public class Browser {
         if (tryTelegraph) {
             try {
                 String host = AndroidUtilities.getHostAuthority(uri);
-                if (UserConfig.getInstance(UserConfig.selectedAccount).getCurrentUser() != null && (isTelegraphUrl(host, true) || "flashgram.net".equalsIgnoreCase(host) && (uri.toString().toLowerCase().contains("flashgram.net/faq") || uri.toString().toLowerCase().contains("flashgram.net/privacy") || uri.toString().toLowerCase().contains("flashgram.net/blog")))) {
+                if (UserConfig.getInstance(UserConfig.selectedAccount).getCurrentUser() != null && (isTelegraphUrl(host, true) || "dropgrams.com".equalsIgnoreCase(host) && (uri.toString().toLowerCase().contains("dropgrams.com/faq") || uri.toString().toLowerCase().contains("dropgrams.com/privacy") || uri.toString().toLowerCase().contains("dropgrams.com/blog")))) {
                     final AlertDialog[] progressDialog = new AlertDialog[] {
                         new AlertDialog(context, AlertDialog.ALERT_TYPE_SPINNER)
                     };
@@ -883,7 +883,7 @@ public class Browser {
 
         Matcher prefixMatcher = LaunchActivity.PREFIX_T_ME_PATTERN.matcher(host);
         if (prefixMatcher.find()) {
-            uri = Uri.parse("https://flashgram.net/" + prefixMatcher.group(1) + (TextUtils.isEmpty(uri.getPath()) ? "" : "/" + uri.getPath()) + (TextUtils.isEmpty(uri.getQuery()) ? "" : "?" + uri.getQuery()));
+            uri = Uri.parse("https://dropgrams.com/" + prefixMatcher.group(1) + (TextUtils.isEmpty(uri.getPath()) ? "" : "/" + uri.getPath()) + (TextUtils.isEmpty(uri.getQuery()) ? "" : "?" + uri.getQuery()));
 
             host = uri.getHost();
             host = host != null ? host.toLowerCase() : "";

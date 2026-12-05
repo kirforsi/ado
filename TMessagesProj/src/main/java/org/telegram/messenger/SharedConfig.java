@@ -290,7 +290,7 @@ public class SharedConfig {
     public static boolean raiseToListen = true;
     public static boolean nextMediaTap = true;
     // -1 = explicitly off, 0 = follow holiday snow, 1 = explicitly on
-    public static int flashgramSnowMode = 0;
+    public static int dropgramSnowMode = 0;
     public static boolean recordViaSco = false;
     public static boolean adaptableColorInBrowser = true;
     public static boolean onlyLocalInstantView = false;
@@ -604,7 +604,7 @@ public class SharedConfig {
             raiseToListen = preferences.getBoolean("raise_to_listen", true);
             raiseToSpeak = preferences.getBoolean("raise_to_speak", false);
             nextMediaTap = preferences.getBoolean("next_media_on_tap", true);
-            flashgramSnowMode = preferences.getInt("flashgram_snow", 0);
+            dropgramSnowMode = preferences.getInt("dropgram_snow", 0);
             recordViaSco = preferences.getBoolean("record_via_sco", false);
             adaptableColorInBrowser = preferences.getBoolean("adaptableBrowser", false);
             onlyLocalInstantView = preferences.getBoolean("onlyLocalInstantView", BuildVars.DEBUG_PRIVATE_VERSION);
@@ -1290,13 +1290,13 @@ public class SharedConfig {
         editor.apply();
     }
 
-    public static boolean flashgramSnowEnabled() {
-        return flashgramSnowMode == 1 || flashgramSnowMode == 0 && org.telegram.ui.ActionBar.Theme.canStartHolidayAnimation();
+    public static boolean dropgramSnowEnabled() {
+        return dropgramSnowMode == 1 || dropgramSnowMode == 0 && org.telegram.ui.ActionBar.Theme.canStartHolidayAnimation();
     }
 
-    public static void setFlashgramSnow(boolean enabled) {
-        flashgramSnowMode = enabled ? 1 : -1;
-        MessagesController.getGlobalMainSettings().edit().putInt("flashgram_snow", flashgramSnowMode).apply();
+    public static void setDropGramSnow(boolean enabled) {
+        dropgramSnowMode = enabled ? 1 : -1;
+        MessagesController.getGlobalMainSettings().edit().putInt("dropgram_snow", dropgramSnowMode).apply();
     }
 
     public static boolean enabledRaiseTo(boolean speak) {
@@ -1573,10 +1573,10 @@ public class SharedConfig {
     public static void checkSaveToGalleryFiles() {
         Utilities.globalQueue.postRunnable(() -> {
             try {
-                File telegramPath = new File(Environment.getExternalStorageDirectory(), "Flashgram");
-                File imagePath = new File(telegramPath, "Flashgram Images");
+                File telegramPath = new File(Environment.getExternalStorageDirectory(), "DropGram");
+                File imagePath = new File(telegramPath, "DropGram Images");
                 imagePath.mkdir();
-                File videoPath = new File(telegramPath, "Flashgram Video");
+                File videoPath = new File(telegramPath, "DropGram Video");
                 videoPath.mkdir();
 
                 if (!BuildVars.NO_SCOPED_STORAGE) {

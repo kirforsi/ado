@@ -70,8 +70,8 @@ import java.util.Locale;
 import android.graphics.drawable.Drawable;
 
 public class StickerSetCell extends FrameLayout implements Theme.Colorable {
-    private final static String LINK_PREFIX = "flashgram.net/addstickers/";
-    private final static String LINK_PREFIX_EMOJI = "flashgram.net/addemoji/";
+    private final static String LINK_PREFIX = "dropgrams.com/addstickers/";
+    private final static String LINK_PREFIX_EMOJI = "dropgrams.com/addemoji/";
 
     private final int option;
 

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Flashgram</title>
+<title>DropGram</title>
 <style>
   :root { color-scheme: dark; --bg:#0e1621; --panel:#17212b; --panel2:#1f2d3b; --accent:#3390ec; --text:#e9eef5; --muted:#8a98a7; }
   * { box-sizing: border-box; }
@@ -44,9 +44,9 @@
 <body>
 <div id="app">
   <aside id="sidebar">
-    <div id="brand">Flashgram <small id="me"></small></div>
+    <div id="brand">DropGram <small id="me"></small></div>
     <input id="search" placeholder="Search chats">
-    <div id="dialogs"><div id="welcome"><h2>Flashgram</h2><p>Signing in…</p></div></div>
+    <div id="dialogs"><div id="welcome"><h2>DropGram</h2><p>Signing in…</p></div></div>
   </aside>
   <main id="chat">
     <div id="chat-header">Select a chat</div>
@@ -59,7 +59,7 @@
 </div>
 <div id="prompt-overlay">
   <form class="prompt-card" id="prompt-form">
-    <h3 id="prompt-title">Flashgram</h3>
+    <h3 id="prompt-title">DropGram</h3>
     <p id="prompt-hint"></p>
     <input id="prompt-input" autocomplete="off" autofocus>
     <button type="submit">Continue</button>
@@ -79,7 +79,7 @@ function toast(text) {
 
 function showPrompt(payload) {
   const titles = { phone: 'Phone number', code: 'Login code', password: 'Two-factor password' };
-  $('prompt-title').textContent = titles[payload.kind] || 'Flashgram';
+  $('prompt-title').textContent = titles[payload.kind] || 'DropGram';
   $('prompt-hint').textContent = payload.hint || '';
   $('prompt-input').value = '';
   $('prompt-overlay').style.display = 'flex';
@@ -93,7 +93,7 @@ $('prompt-form').addEventListener('submit', async (e) => {
   const value = $('prompt-input').value;
   promptResolve = null;
   $('prompt-overlay').style.display = 'none';
-  await window.flashgram.answer(value);
+  await window.dropgram.answer(value);
 });
 
 function renderDialogs(items) {
@@ -102,7 +102,7 @@ function renderDialogs(items) {
   const query = $('search').value.toLowerCase().trim();
   const filtered = (items || []).filter(d => !query || (d.title || '').toLowerCase().includes(query));
   if (!filtered.length) {
-    box.innerHTML = '<div id="welcome"><h2>No chats</h2><p>Start a conversation in Flashgram.</p></div>';
+    box.innerHTML = '<div id="welcome"><h2>No chats</h2><p>Start a conversation in DropGram.</p></div>';
     return;
   }
   for (const d of filtered) {
@@ -123,7 +123,7 @@ function renderDialogs(items) {
       $('message-input').disabled = false;
       $('send').disabled = false;
       renderDialogs(filtered);
-      await window.flashgram.openDialog(d.id);
+      await window.dropgram.openDialog(d.id);
     });
     box.appendChild(row);
   }
@@ -153,30 +153,30 @@ async function send() {
   const text = input.value.trim();
   if (!text || !activeDialog) return;
   input.value = '';
-  const result = await window.flashgram.sendMessage(text);
+  const result = await window.dropgram.sendMessage(text);
   if (result && !result.ok) toast(result.error || 'Send failed');
 }
 
-window.flashgram.onPrompt(showPrompt);
-window.flashgram.onError(toast);
-window.flashgram.onReady((me) => { $('me').textContent = me.name; });
-window.flashgram.onDialogs(renderDialogs);
-window.flashgram.onMessages(renderMessages);
+window.dropgram.onPrompt(showPrompt);
+window.dropgram.onError(toast);
+window.dropgram.onReady((me) => { $('me').textContent = me.name; });
+window.dropgram.onDialogs(renderDialogs);
+window.dropgram.onMessages(renderMessages);
 
 $('send').addEventListener('click', send);
 $('message-input').addEventListener('keydown', (e) => { if (e.key === 'Enter') send(); });
 $('search').addEventListener('input', async () => {
-  const r = await window.flashgram.dialogs();
+  const r = await window.dropgram.dialogs();
   if (r && r.ok) renderDialogs(r.items);
 });
 
 (async () => {
-  const r = await window.flashgram.login();
+  const r = await window.dropgram.login();
   if (!r || !r.ok) {
     toast((r && r.error) || 'Sign-in failed');
     return;
   }
-  const d = await window.flashgram.dialogs();
+  const d = await window.dropgram.dialogs();
   if (d && d.ok) renderDialogs(d.items);
 })();
 </script>

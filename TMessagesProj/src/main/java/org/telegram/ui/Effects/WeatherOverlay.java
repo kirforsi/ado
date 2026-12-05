@@ -12,7 +12,7 @@ import java.util.ArrayList;
 import java.util.Random;
 
 /**
- * Flashgram decorative overlay: falling snow over the chat. Pure Canvas, no
+ * DropGram decorative overlay: falling snow over the chat. Pure Canvas, no
  * external assets, no server dependency. Settings persist in a dedicated prefs
  * file so the core SharedConfig serialization stays untouched.
  */
@@ -21,7 +21,7 @@ public class WeatherOverlay extends View {
     public static final int OFF = 0;
     public static final int SNOW = 1;
 
-    private static final String PREFS = "flashgram_fx";
+    private static final String PREFS = "dropgram_fx";
     private static final String KEY_MODE = "weather_mode";
 
     public static int getMode() {

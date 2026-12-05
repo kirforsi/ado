@@ -62,7 +62,7 @@
 			android:singleLine="true"
 			android:ellipsize="end"
 			android:gravity="left"
-			tools:text="Flashgram Call"/>
+			tools:text="DropGram Call"/>
 
 		<TextView
 			android:id="@+id/subtitle"

@@ -853,7 +853,7 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
         }
 
         items.add(UItem.asShadow(null));
-        items.add(UItem.asHeader("Flashgram"));
+        items.add(UItem.asHeader("DropGram"));
         items.add(SettingCell.Factory.of(28, 0xFF7FB8F0, 0xFF3B7DD8, R.drawable.settings_features, "Эффект погоды", null, weatherModeName(WeatherOverlay.getMode())));
         items.add(SettingCell.Factory.of(29, 0xFFFFD54F, 0xFFF0A91A, R.drawable.settings_features, "Компаньон", null, CompanionDuck.enabled() ? "вкл." : "выкл."));
         items.add(UItem.asShadow(null));

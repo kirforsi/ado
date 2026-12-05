@@ -3350,7 +3350,7 @@ inline std::string decodeSecret(std::string secret) {
 }
 
 void ConnectionsManager::updateDcSettings(uint32_t dcNum, bool workaround, bool ifLoadingTryAgain) {
-    return; // Flashgram: endpoint is locked to the bundled server
+    return; // DropGram: endpoint is locked to the bundled server
 
     if (workaround) {
         if (updatingDcSettingsWorkaround) {

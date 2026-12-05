@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Flashgram registration bot.
+"""DropGram registration bot.
 
 Polls Telegram Bot API updates, issues a unique phone number + code to each
 user, and notifies them when gramsrv reports a successful registration.
@@ -441,7 +441,7 @@ def handle(store, msg):
     if cmd in ("/start", "/help"):
         send(
             chat_id,
-            "Flashgram bot.\n"
+            "DropGram bot.\n"
             "/number — выдать персональный номер и код\n"
             "/code — показать текущий код\n"
             "/status — статус вашей регистрации\n"
@@ -458,7 +458,7 @@ def handle(store, msg):
                 chat_id,
                 f"Ваш номер: {pretty_phone(phone)}\n"
                 f"Код: {code}\n"
-                "Введите его в клиенте Flashgram. Код также попадёт в сервер "
+                "Введите его в клиенте DropGram. Код также попадёт в сервер "
                 "при нажатии «Отправить код».",
             )
         return
@@ -501,11 +501,11 @@ def notify_registered(store):
     for row in store.pending_admin_notifications():
         username = f"@{row['username']}" if row.get("username") else "—"
         text = (
-            "Новая регистрация в Flashgram.\n"
+            "Новая регистрация в DropGram.\n"
             f"ID пользователя: {row['tg_id']}\n"
             f"Юзернейм: {username}\n"
             f"Номер: {pretty_phone(row['phone'])}\n"
-            f"ID в Flashgram: {row.get('user_id') or '—'}"
+            f"ID в DropGram: {row.get('user_id') or '—'}"
         )
         for admin in admins:
             send(admin, text)
@@ -514,10 +514,10 @@ def notify_registered(store):
     for row in store.pending_notifications():
         send(
             row["tg_id"],
-            "Регистрация в Flashgram прошла успешно.\n"
+            "Регистрация в DropGram прошла успешно.\n"
             f"ID пользователя: {row['tg_id']}\n"
             f"Номер: {pretty_phone(row['phone'])}\n"
-            f"ID в Flashgram: {row.get('user_id') or '—'}",
+            f"ID в DropGram: {row.get('user_id') or '—'}",
         )
         store.mark_notified(row["tg_id"])
 

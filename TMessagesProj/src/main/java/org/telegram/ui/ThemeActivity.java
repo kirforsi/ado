@@ -1491,7 +1491,7 @@ public class ThemeActivity extends BaseFragment implements NotificationCenter.No
                 }
             } else if (position == snowRow) {
                 boolean checked = view instanceof TextCheckCell && ((TextCheckCell) view).isChecked();
-                SharedConfig.setFlashgramSnow(!checked);
+                SharedConfig.setDropGramSnow(!checked);
                 if (view instanceof TextCheckCell) {
                     ((TextCheckCell) view).setChecked(!checked);
                 }
@@ -2741,7 +2741,7 @@ public class ThemeActivity extends BaseFragment implements NotificationCenter.No
                     } else if (position == chatBlurRow) {
                         textCheckCell.setTextAndCheck(getString("BlurInChat", R.string.BlurInChat), SharedConfig.chatBlurEnabled(), true);
                     } else if (position == snowRow) {
-                        textCheckCell.setTextAndCheck(getString("FlashgramSnow", R.string.FlashgramSnow), SharedConfig.flashgramSnowEnabled(), true);
+                        textCheckCell.setTextAndCheck(getString("DropGramSnow", R.string.DropGramSnow), SharedConfig.dropgramSnowEnabled(), true);
                     }
                     break;
                 }

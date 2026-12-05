@@ -380,10 +380,10 @@ public abstract class BotWebViewContainer extends FrameLayout implements Notific
     }
 
     private BotWebViewProxy botWebViewProxy;
-    private static final String BOT_WEB_MESSAGE_BRIDGE = "FlashgramWebviewProxyMessage";
+    private static final String BOT_WEB_MESSAGE_BRIDGE = "DropGramWebviewProxyMessage";
     private static final int MAX_BOT_WEB_MESSAGE_LENGTH = 1024 * 1024;
     private static final String BOT_WEB_MESSAGE_SHIM =
-            "window.FlashgramWebviewProxy={postEvent:function(eventType,eventData){" +
+            "window.DropGramWebviewProxy={postEvent:function(eventType,eventData){" +
                     "window." + BOT_WEB_MESSAGE_BRIDGE + ".postMessage(JSON.stringify({eventType:eventType,eventData:eventData}));" +
                     "}};";
     private long documentGeneration;
@@ -495,7 +495,7 @@ public abstract class BotWebViewContainer extends FrameLayout implements Notific
                 final PackageInfo packageInfo = ApplicationLoader.applicationContext.getPackageManager().getPackageInfo(ApplicationLoader.applicationContext.getPackageName(), 0);
                 final int perf = SharedConfig.getDevicePerformanceClass();
                 final String perfName = perf == SharedConfig.PERFORMANCE_CLASS_LOW ? "LOW" : perf == SharedConfig.PERFORMANCE_CLASS_AVERAGE ? "AVERAGE" : "HIGH";
-                useragent += " Flashgram-Android/" + packageInfo.versionName + " (" + capitalizeFirst(Build.MANUFACTURER) + " " + Build.MODEL + "; Android " + Build.VERSION.RELEASE + "; SDK " + Build.VERSION.SDK_INT + "; " + perfName + ")";
+                useragent += " DropGram-Android/" + packageInfo.versionName + " (" + capitalizeFirst(Build.MANUFACTURER) + " " + Build.MODEL + "; Android " + Build.VERSION.RELEASE + "; SDK " + Build.VERSION.SDK_INT + "; " + perfName + ")";
             }
             settings.setUserAgentString(useragent);
         } catch (Exception e) {
@@ -535,9 +535,9 @@ public abstract class BotWebViewContainer extends FrameLayout implements Notific
             }
             if (webViewProxy == null) {
                 webViewProxy = new WebViewProxy(webView, this);
-                webView.addJavascriptInterface(webViewProxy, "FlashgramWebviewProxy");
+                webView.addJavascriptInterface(webViewProxy, "DropGramWebviewProxy");
             } else if (replaceWith == null) {
-                webView.addJavascriptInterface(webViewProxy, "FlashgramWebviewProxy");
+                webView.addJavascriptInterface(webViewProxy, "DropGramWebviewProxy");
             }
             webViewProxy.setContainer(this);
         }
@@ -1242,7 +1242,7 @@ public abstract class BotWebViewContainer extends FrameLayout implements Notific
             return;
         }
         d("notifyEvent " + event);
-        evaluateJs("window.Flashgram.WebView.receiveEvent('" + event + "', " + eventData + ");", false);
+        evaluateJs("window.DropGram.WebView.receiveEvent('" + event + "', " + eventData + ");", false);
     }
 
     private void notifyEvent(WebRequestContext context, String event, JSONObject eventData) {
@@ -1283,7 +1283,7 @@ public abstract class BotWebViewContainer extends FrameLayout implements Notific
             return;
         }
         StringBuilder sb = new StringBuilder();
-        sb.append("window.Flashgram.WebView.receiveEvent('");
+        sb.append("window.DropGram.WebView.receiveEvent('");
         sb.append(event);
         sb.append("', ");
         sb.append(eventData);
@@ -1299,7 +1299,7 @@ public abstract class BotWebViewContainer extends FrameLayout implements Notific
                 FileLog.d("notifyEvent " + event + " dropped after document change");
                 return;
             }
-            webView.evaluateJS("window.Flashgram.WebView.receiveEvent('" + event + "', " + eventData + ");");
+            webView.evaluateJS("window.DropGram.WebView.receiveEvent('" + event + "', " + eventData + ");");
         });
     }
 
@@ -1453,7 +1453,7 @@ public abstract class BotWebViewContainer extends FrameLayout implements Notific
         }
 
         // Remove the legacy object even when this WebView was passed in from another container.
-        webView.removeJavascriptInterface("FlashgramWebviewProxy");
+        webView.removeJavascriptInterface("DropGramWebviewProxy");
 
         if (!WebViewFeature.isFeatureSupported(WebViewFeature.WEB_MESSAGE_LISTENER)) {
             d("Bot WebMessageListener is unsupported; native bridge disabled");
@@ -1996,7 +1996,7 @@ public abstract class BotWebViewContainer extends FrameLayout implements Notific
                     if (pathFull.startsWith("/")) {
                         pathFull = pathFull.substring(1);
                     }
-                    onOpenUri(Uri.parse("https://flashgram.net/" + pathFull), null, false, true, force_request);
+                    onOpenUri(Uri.parse("https://dropgrams.com/" + pathFull), null, false, true, force_request);
                 } catch (JSONException e) {
                     FileLog.e(e);
                 }
@@ -4338,7 +4338,7 @@ public abstract class BotWebViewContainer extends FrameLayout implements Notific
                         }
                     }
                     if (botWebViewContainer != null && Browser.isInternalUri(uriNew, null)) {
-                        if (!bot && "1".equals(uriNew.getQueryParameter("embed")) && "flashgram.net".equals(uriNew.getAuthority())) {
+                        if (!bot && "1".equals(uriNew.getQueryParameter("embed")) && "dropgrams.com".equals(uriNew.getAuthority())) {
                             return false;
                         }
                         if (MessagesController.getInstance(botWebViewContainer.currentAccount).webAppAllowedProtocols != null &&

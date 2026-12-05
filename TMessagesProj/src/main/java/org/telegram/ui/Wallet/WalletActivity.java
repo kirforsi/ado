@@ -711,7 +711,7 @@ public class WalletActivity extends UniversalFragment implements NotificationCen
         sendButton.setOnClickListener(v -> {
             final GramWallet wallet = GramWallet.getInstance(currentAccount);
             if (sendButton.isLoading()) return;
-            // Flashgram: skip the secret-phrase backup prompt; the phrase is
+            // DropGram: skip the secret-phrase backup prompt; the phrase is
             // fetched on demand when the transfer is actually signed.
             presentFragment(new WalletSendSelectSender());
         });
@@ -1525,7 +1525,7 @@ public class WalletActivity extends UniversalFragment implements NotificationCen
     }
 
     private static boolean isTelegramHost(@Nullable String host) {
-        return host != null && ("flashgram.net".equalsIgnoreCase(host) || "flashgram.net".equalsIgnoreCase(host) || "flashgram.net".equalsIgnoreCase(host));
+        return host != null && ("dropgrams.com".equalsIgnoreCase(host) || "dropgrams.com".equalsIgnoreCase(host) || "dropgrams.com".equalsIgnoreCase(host));
     }
 
     /** A scanned text as a link; a t.me link without a scheme gets https. */

@@ -43,7 +43,7 @@ android {
 
     androidResources {
         noCompress += "pack"
-        // Preserve Flashgram's English and Russian localizations in release APKs.
+        // Preserve DropGram's English and Russian localizations in release APKs.
         localeFilters += ["en", "ru", "zz"]
     }
 
