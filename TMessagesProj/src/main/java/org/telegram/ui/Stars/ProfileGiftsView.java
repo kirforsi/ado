@@ -318,7 +318,7 @@ public class ProfileGiftsView extends View implements NotificationCenter.Notific
                 }
                 // DropGram: show bubbles for every collectible NFT on the
                 // profile, not only the ones the owner explicitly pinned.
-                if (!savedGift.unsaved && savedGift.gift instanceof TL_stars.TL_starGiftUnique) {
+                if (!savedGift.unsaved && savedGift.pinned_to_top && savedGift.gift instanceof TL_stars.TL_starGiftUnique) {
                     try {
                         final Gift gift = new Gift((TL_stars.TL_starGiftUnique) savedGift.gift);
                         if (!giftIds.contains(gift.id)) {
